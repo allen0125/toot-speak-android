@@ -52,6 +52,10 @@ Follow Material Design 3 and Android conventions rather than the iOS look: top a
 - Gate API-level code with `Build.VERSION.SDK_INT` checks lint can see; keep `lintDebug` clean.
 - Vendor recognition services are opt-in only, because they may upload audio.
 
+## Releases
+
+`.github/workflows/release.yml` publishes a signed APK as a GitHub release (`v<versionName>-build.<run number>`) on every push to `main` that touches more than docs; `versionCode` is the workflow run number (`-PversionCode=`). Signing comes from the `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD` secrets. Every release must use the same key; never commit a keystore or `keystore.properties`. Bump `versionName` in `app/build.gradle.kts` for a new version.
+
 ## Git workflow
 
 Public repository: `https://github.com/allen0125/toot-speak-android` (MIT). Conventional Commits (`feat:`, `fix:`, `refactor:`, `docs:`, `ci:`), messages in English only. Nothing personal goes into the repository: no signing keys, API keys or personal paths (`local.properties` and `keystore.properties` are git-ignored).

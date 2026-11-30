@@ -6,6 +6,10 @@ An Android app for deep English listening practice on material you bring yoursel
 
 这是 [Toot Speak（iOS）](https://github.com/allen0125/toot-speak) 的 Android 版本：功能、数据格式和课程包与 iOS 版一致，界面按 Material Design 3 重新设计。应用不内置任何课程内容，你导入的音频和文本需要你有权使用。
 
+## 下载安装
+
+在 [Releases](https://github.com/allen0125/toot-speak-android/releases/latest) 下载最新的 `TootSpeak-<版本>-<构建号>.apk`，在手机上打开即可安装（首次安装需要允许浏览器或文件管理器安装应用）。需要 Android 8.0 或更高版本。每个构建都用同一把密钥签名，新版本可以直接覆盖安装，课程和学习记录会保留。发布说明里附有 APK 和签名证书的 SHA-256，可以用来核对文件。
+
 ## 功能
 
 - **五阶学习**
@@ -45,6 +49,12 @@ Android 没有一个在所有手机上表现一致的语音识别接口：系统
 ```
 
 发布版签名放在被 git 忽略的 `keystore.properties`，模板见 `keystore.properties.example`。
+
+### 自动发布
+
+推送到 `main`（只改文档时除外）会触发 [Release APK](.github/workflows/release.yml)：跑单元测试，构建签名的 release APK（`versionCode` 取工作流的运行序号），校验签名后发布为 GitHub Release，标签形如 `v1.0.0-build.12`，附带 APK 和 SHA-256。在 Actions 页手动运行时，只生成工作流产物，不发布。
+
+签名密钥存在仓库的 Actions secrets 中：`ANDROID_KEYSTORE_BASE64`、`ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_ALIAS`、`ANDROID_KEY_PASSWORD`。所有版本必须用同一把密钥签名，否则已安装的应用无法升级；密钥文件不进仓库，请另行备份。版本号改 `app/build.gradle.kts` 里的 `versionName`。
 
 调试版可以用 adb 直接跳到指定界面，方便截图和检查：
 
