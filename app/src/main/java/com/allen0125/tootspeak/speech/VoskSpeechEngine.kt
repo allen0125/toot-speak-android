@@ -3,12 +3,16 @@ package com.allen0125.tootspeak.speech
 import android.content.Context
 import android.net.Uri
 import com.allen0125.tootspeak.model.LessonJson
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.doubleOrNull
@@ -102,6 +106,9 @@ class VoskModelManager(private val context: Context, private val http: OkHttpCli
     }
 
     val modelDir = File(context.filesDir, "speech/vosk-en")
+    /** Downloads outlive the settings screen that started them */
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private var job: Job? = null
     private val _state = MutableStateFlow(currentState())
     val state: StateFlow<State> = _state.asStateFlow()
 
@@ -112,6 +119,16 @@ class VoskModelManager(private val context: Context, private val http: OkHttpCli
 
     fun refresh() {
         if (_state.value !is State.Downloading && _state.value !is State.Installing) _state.value = currentState()
+    }
+
+    fun startDownload(url: String) {
+        if (job?.isActive == true) return
+        job = scope.launch { download(url) }
+    }
+
+    fun startImport(uri: Uri) {
+        if (job?.isActive == true) return
+        job = scope.launch { importZip(uri) }
     }
 
     suspend fun download(url: String) = withContext(Dispatchers.IO) {

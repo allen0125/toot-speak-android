@@ -97,7 +97,7 @@ fun SpeechSettingsScreen(onBack: () -> Unit) {
     var mirror by remember { mutableStateOf(settings.voskModelURL) }
 
     val importModel = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
-        if (uri != null) scope.launch { container.vosk.importZip(uri) }
+        if (uri != null) container.vosk.startImport(uri)
     }
     LaunchedEffect(Unit) {
         container.vosk.refresh()
@@ -226,7 +226,7 @@ fun SpeechSettingsScreen(onBack: () -> Unit) {
                     val busy = model is VoskModelManager.State.Downloading || model is VoskModelManager.State.Installing
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (model !is VoskModelManager.State.Installed) {
-                            Button(enabled = !busy, onClick = { scope.launch { container.vosk.download(settings.voskModelURL) } }) {
+                            Button(enabled = !busy, onClick = { container.vosk.startDownload(settings.voskModelURL) }) {
                                 Icon(Icons.Outlined.Download, null, Modifier.size(18.dp))
                                 Spacer(Modifier.width(6.dp))
                                 Text("下载模型")
