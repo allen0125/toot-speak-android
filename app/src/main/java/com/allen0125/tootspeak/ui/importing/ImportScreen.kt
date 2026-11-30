@@ -211,7 +211,7 @@ fun ImportScreen(onDone: () -> Unit, onAISettings: () -> Unit) {
                 item { SourceOption(Icons.Outlined.FolderOpen, "选择文件夹", "整本书或多本书，一次导入") { pickFolder.launch(null) } }
                 item {
                     SourceOption(Icons.Outlined.AudioFile, "选择音频和字幕文件", "可多选，音频与 LRC / TXT 自动配对") {
-                        pickFiles.launch(arrayOf("audio/*", "video/mp4", "text/*", "application/octet-stream"))
+                        pickFiles.launch(arrayOf("*/*"))
                     }
                 }
                 item { SourceOption(Icons.Outlined.Inventory2, "导入课程包（.tootpack）", "Toot Speak 导出的合集，含音频、时间轴和笔记") { pickPack.launch(arrayOf("*/*")) } }
@@ -263,7 +263,7 @@ fun ImportScreen(onDone: () -> Unit, onAISettings: () -> Unit) {
                 item {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         TextButton(onClick = { pickFolder.launch(null) }) { Text("再加一个文件夹") }
-                        TextButton(onClick = { pickFiles.launch(arrayOf("audio/*", "video/mp4", "text/*", "application/octet-stream")) }) { Text("再加文件") }
+                        TextButton(onClick = { pickFiles.launch(arrayOf("*/*")) }) { Text("再加文件") }
                     }
                 }
             }

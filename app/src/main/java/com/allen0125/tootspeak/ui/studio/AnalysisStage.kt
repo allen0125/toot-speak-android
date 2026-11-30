@@ -100,7 +100,8 @@ fun AnalysisStage(lesson: Lesson, progress: LessonProgress, modifier: Modifier, 
     // Lyrics-style follow: keep the current sentence in view
     LaunchedEffect(focusedID) {
         val i = sentences.indexOfFirst { it.id == focusedID }
-        if (i >= 0) listState.animateScrollToItem(i, -listState.layoutInfo.viewportSize.height / 4)
+        // Keep the previous sentence above it for context
+        if (i >= 0) listState.animateScrollToItem((i - 1).coerceAtLeast(0))
     }
 
     fun requestAnalysis() {

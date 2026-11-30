@@ -93,7 +93,8 @@ fun StudioScreen(lessonID: String, initialStage: String?, onBack: () -> Unit, on
     val progress = activityState.progress(lesson.id)
 
     var stage by rememberSaveable { mutableStateOf(LearningStage.fromRaw(initialStage) ?: LearningStage.IMMERSION) }
-    var configured by rememberSaveable { mutableStateOf(false) }
+    // Not saveable: a recreated studio must configure the (fresh) audio engine again
+    var configured by remember { mutableStateOf(false) }
     val stageModes = remember { mutableStateMapOf<LearningStage, SentencePlayMode>() }
     var elapsed by rememberSaveable { mutableIntStateOf(0) }
     var showGuide by remember { mutableStateOf(false) }
@@ -122,6 +123,7 @@ fun StudioScreen(lessonID: String, initialStage: String?, onBack: () -> Unit, on
             configureAudio(stage)
             configured = true
         }
+        container.speaker // start the TTS engine early so the first tapped word is spoken
     }
     // Re-aligned timings and fresh AI notes show up while the lesson is open
     LaunchedEffect(lesson) { audio.refresh(lesson) }
@@ -191,6 +193,8 @@ fun StudioScreen(lessonID: String, initialStage: String?, onBack: () -> Unit, on
         },
     ) { padding ->
         val modifier = Modifier.fillMaxSize().padding(padding)
+        // Stages start playing on their first frame, which must come after the audio is configured
+        if (!configured) return@Scaffold
         when (stage) {
             LearningStage.IMMERSION -> ImmersionStage(lesson, progress, modifier) { go(LearningStage.DICTATION) }
             LearningStage.DICTATION -> DictationStage(lesson, progress, modifier) { go(LearningStage.ANALYSIS) }

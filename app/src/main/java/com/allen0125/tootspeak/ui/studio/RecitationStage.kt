@@ -102,7 +102,8 @@ fun RecitationStage(lesson: Lesson, progress: LessonProgress, modifier: Modifier
     val listState = rememberLazyListState()
     LaunchedEffect(focusedID) {
         val i = sentences.indexOfFirst { it.id == focusedID }
-        if (i >= 0) listState.animateScrollToItem(i + 1, -listState.layoutInfo.viewportSize.height / 3)
+        // Item 0 is the header, so index i shows the previous sentence above the current one
+        if (i >= 0) listState.animateScrollToItem(i)
     }
 
     Column(modifier) {
