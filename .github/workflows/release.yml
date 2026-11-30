@@ -77,8 +77,11 @@ jobs:
           APK=app/build/outputs/apk/release/app-release.apk
 
           # Refuse to publish anything that is not signed with the release key
-          "$BUILD_TOOLS/apksigner" verify --print-certs "$APK" > "$RUNNER_TEMP/certs.txt"
-          CERT_SHA256=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/certs.txt")
+          echo "Using $BUILD_TOOLS"
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK" > "$RUNNER_TEMP/certs.txt"
+          grep -iE "verified using|certificate (DN|SHA-256)" "$RUNNER_TEMP/certs.txt" || true
+          # Signer labels differ between build-tools versions ("Signer #1", "Signer (minSdkVersion=…)")
+          CERT_SHA256=$(sed -n 's/^.*certificate SHA-256 digest: //p' "$RUNNER_TEMP/certs.txt" | head -1)
           [ -n "$CERT_SHA256" ] || { echo "::error::APK is not signed"; exit 1; }
 
           VERSION=$("$BUILD_TOOLS/aapt2" dump badging "$APK" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")
