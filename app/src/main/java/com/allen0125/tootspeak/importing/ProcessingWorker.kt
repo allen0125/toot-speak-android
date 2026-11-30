@@ -40,7 +40,7 @@ class ProcessingWorker(context: Context, params: WorkerParameters) : CoroutineWo
             )
         }
         val notification = NotificationCompat.Builder(context, CHANNEL)
-            .setSmallIcon(R.drawable.ic_stat_processing)
+            .setSmallIcon(R.drawable.ic_stat_tootspeak)
             .setContentTitle(label)
             .setContentText(if (pending > 1) "还有 $pending 课待处理" else "Toot Speak")
             .setOngoing(true)

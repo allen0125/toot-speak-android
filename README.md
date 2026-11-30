@@ -88,7 +88,7 @@ app/src/main/java/com/allen0125/tootspeak/
   audio/       播放引擎（Media3 + 媒体会话）、录音、单词朗读
   ui/          Compose 界面：课程库、导入、五阶工作台、足迹、词本、设置
 app/src/main/assets/  离线词典（ECDICT）和示例课
-scripts/              离线词典的生成脚本
+scripts/              离线词典和应用图标的生成脚本（图标由 iOS 版的 AppIcon.png 生成）
 ```
 
 ## 许可

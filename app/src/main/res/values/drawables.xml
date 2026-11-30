@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Media3's playback notification looks this name up: use the app's status-bar icon -->
+    <item name="media3_notification_small_icon" type="drawable" tools:ignore="UnusedResources">@drawable/ic_stat_tootspeak</item>
+</resources>
