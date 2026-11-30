@@ -1,0 +1,25 @@
+# Gradle / Android Studio
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+.kotlin/
+
+# macOS
+.DS_Store
+
+# Personal signing (see keystore.properties.example)
+keystore.properties
+*.jks
+*.keystore
+
+# Release and promo material stay out of the public repo
+release/
+*.apk
+*.aab
+*.mp4
+*.mov

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Toot Speak</string>
+    <string name="processing_channel">课程处理</string>
+    <string name="processing_channel_description">导入、对齐时间轴和 AI 解析的进度</string>
+</resources>
