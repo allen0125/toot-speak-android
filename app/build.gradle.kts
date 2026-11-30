@@ -22,7 +22,8 @@ android {
         applicationId = "com.allen0125.tootspeak"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
+        // CI passes the workflow run number (-PversionCode=…) so every published build can update the last one
+        versionCode = (findProperty("versionCode") as String?)?.toIntOrNull() ?: 1
         versionName = "1.0.0"
         // Vosk ships native libraries; 32-bit x86 emulators are not worth the size
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
